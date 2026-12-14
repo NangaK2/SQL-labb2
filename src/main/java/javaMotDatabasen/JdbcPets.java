@@ -69,7 +69,7 @@ public class JdbcPets {
                 while (rs.next()) {
                     int id = rs.getInt("pet_id");
                     String petName = rs.getString("name");
-                    String species = rs.getString("species");
+                    int species = rs.getInt("species_id");
                     int ownerId = rs.getInt("owner_id");
 
                     System.out.println(id + " " + petName + " " + species + " " + ownerId);
