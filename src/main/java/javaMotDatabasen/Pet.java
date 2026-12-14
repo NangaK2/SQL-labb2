@@ -13,14 +13,15 @@ public class Pet {
 
     private String name;
 
-    private String species;
+    @Column(name = "species_id")
+    private int speciesId;
 
     //Hibernate hämtar varje rad som ett pet object. Men jag vill att när print() kallas,
     //få ut innehållet (informationen jag eftersöker) istället för minnesadressen (lagringsplatsen).
     //Därför behövs nedanstående @Override metod.
     @Override
     public String toString() {
-        return petId + " " + name + " " + species;
+        return petId + " " + name + " " + speciesId;
     }
 
 }
