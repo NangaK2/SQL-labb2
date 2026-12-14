@@ -12,12 +12,11 @@ public class JpaPets {
     static void main() {
 
         String password = System.getenv("DB_PASSWORD");
-        EntityManager em = null;
 
         EntityManagerFactory emf = Persistence.createEntityManagerFactory(
                 "vetclinic",
                 Map.of("jakarta.persistence.jdbc.password", password));
-        em = emf.createEntityManager();
+        EntityManager em = emf.createEntityManager();
 
         List<Pet> pets =
                 em.createQuery("FROM Pet",
